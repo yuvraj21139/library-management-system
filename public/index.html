@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="app">
+        <aside class="sidebar">
+            <h1>Library</h1>
+            <button data-view="dashboard" class="active">Dashboard</button>
+            <button data-view="books">Books</button>
+            <button data-view="students">Students</button>
+            <button data-view="issues">Issue / Return</button>
+        </aside>
+
+        <section class="content">
+            <form id="loginForm" class="toolbar">
+                <input id="username" placeholder="Admin username" value="admin">
+                <input id="password" type="password" placeholder="Password" value="admin123">
+                <button>Login</button>
+                <span id="loginStatus"></span>
+            </form>
+
+            <section id="dashboard" class="view active">
+                <div class="stats">
+                    <div><strong id="bookCount">0</strong><span>Books</span></div>
+                    <div><strong id="studentCount">0</strong><span>Students</span></div>
+                    <div><strong id="issueCount">0</strong><span>Issued Records</span></div>
+                </div>
+            </section>
+
+            <section id="books" class="view">
+                <form id="bookForm" class="grid-form">
+                    <input name="title" placeholder="Book title" required>
+                    <input name="author" placeholder="Author" required>
+                    <input name="isbn" placeholder="ISBN" required>
+                    <input name="totalCopies" type="number" min="1" placeholder="Copies" required>
+                    <button>Add Book</button>
+                </form>
+                <div class="table-wrap"><table><thead><tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Copies</th><th></th></tr></thead><tbody id="booksTable"></tbody></table></div>
+            </section>
+
+            <section id="students" class="view">
+                <form id="studentForm" class="grid-form">
+                    <input name="name" placeholder="Student name" required>
+                    <input name="email" type="email" placeholder="Email" required>
+                    <input name="department" placeholder="Department" required>
+                    <button>Register Student</button>
+                </form>
+                <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th></tr></thead><tbody id="studentsTable"></tbody></table></div>
+            </section>
+
+            <section id="issues" class="view">
+                <form id="issueForm" class="grid-form">
+                    <input name="bookId" type="number" min="1" placeholder="Book ID" required>
+                    <input name="studentId" type="number" min="1" placeholder="Student ID" required>
+                    <button>Issue Book</button>
+                </form>
+                <div class="table-wrap"><table><thead><tr><th>ID</th><th>Book</th><th>Student</th><th>Issued</th><th>Returned</th><th>Status</th><th></th></tr></thead><tbody id="issuesTable"></tbody></table></div>
+            </section>
+        </section>
+    </main>
+    <script src="/app.js"></script>
+</body>
+</html>
